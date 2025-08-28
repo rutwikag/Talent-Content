@@ -1,0 +1,61 @@
+<div class="full-page">
+  <!-- Left with image -->
+  <div class="left-section"></div>
+
+  <!-- Right with content -->
+  <div class="right-section">
+    <div class="header">
+      <img 
+        src="assets/images/logo.png" 
+        alt="TalentContent Logo" 
+        style="position: fixed; top: 10px; right: 10px; max-width: 120px;"
+      />
+      <h2>Welcome to TalentContent</h2>
+      <p>Your Skills, Your Spotlight</p>
+    </div>
+
+    <!-- Buttons -->
+    <div class="button-container">
+      <button (click)="showSignupForm()">Sign Up</button>
+      <button (click)="showLoginForm()">Login</button>
+    </div>
+
+    <!-- Signup -->
+    <div class="auth-container" *ngIf="showSignup">
+      <h3>Sign Up</h3>
+      <form (submit)="signup($event)">
+        <input type="text" placeholder="Username" [(ngModel)]="signupData.username" name="signupUsername" required />
+        <input type="email" placeholder="Email" [(ngModel)]="signupData.email" name="signupEmail" required />
+        <input type="password" placeholder="Password" [(ngModel)]="signupData.password" name="signupPassword" required />
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+
+    <!-- Login -->
+    <div class="auth-container" *ngIf="showLogin">
+      <h3>Login</h3>
+      <form (submit)="login($event)">
+        <input type="email" placeholder="Email" [(ngModel)]="loginData.email" name="loginEmail" required />
+        <input type="password" placeholder="Password" [(ngModel)]="loginData.password" name="loginPassword" required />
+        <button type="submit">Login</button>
+      </form>
+    </div>
+
+    <!-- About and Contact -->
+    <div class="bottom-info">
+      <div>
+        <h4>About Us</h4>
+        <p>TalentContent is a dynamic platform where professionals and students showcase their portfolios to the world.</p>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <p>Email: support&#64;talentcontent.com<br />Phone: +91-9876543210</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Footer Outside for Full Width -->
+<div class="footer">
+  &copy; 2025 TalentContent. All rights reserved.
+</div>

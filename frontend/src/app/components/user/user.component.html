@@ -1,0 +1,160 @@
+<app-navbar></app-navbar>
+
+<div class="container mt-5">
+  <!-- Elegant Header -->
+  <div class="section-header text-center mb-5">
+    <h2 class="display-heading">User Profiles</h2>
+    <div class="accent-line"></div>
+    <p class="text-muted subtitle">Search and view user information</p>
+  </div>
+
+  <!-- Search Section -->
+  <div class="row justify-content-center mb-5">
+    <div class="col-md-8 col-lg-6">
+      <div class="search-container">
+        <div class="search-icon">
+          <i class="fas fa-search"></i>
+        </div>
+        <app-search (searchEvent)="searchUserByEmail($event)" class="enhanced-search"></app-search>
+        <small class="search-hint">Enter an email address to find a user</small>
+      </div>
+    </div>
+  </div>
+
+   <!-- Error Message -->
+   <div class="row mt-4" *ngIf="searchError">
+    <div class="col-md-8 mx-auto">
+      <div class="error-container">
+        <div class="error-icon">
+          <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <div class="error-message">
+          <h5>Search Error</h5>
+          <p>{{ searchError }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Profile Cards Container -->
+  <div class="profiles-container">
+    <div class="row justify-content-between">
+      <!-- Logged-in User Profile Card -->
+      <div class="col-md-5">
+        <div class="card profile-card">
+          <div class="card-header bg-primary text-white">
+            <div class="header-content">
+              <i class="fas fa-user-circle profile-icon"></i>
+              <h3>Your Public Profile</h3>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="profile-avatar">
+              <div class="avatar-circle">
+                {{ loggedInUser?.fullName?.charAt(0) || '?' }}
+              </div>
+            </div>
+            <div class="profile-info">
+              <div class="info-item">
+                <div class="info-label">Full Name</div>
+                <div class="info-value">{{ loggedInUser?.fullName || 'Not Provided' }}</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Email</div>
+                <div class="info-value">{{ loggedInUser?.email || 'Not Provided' }}</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Gender</div>
+                <div class="info-value">{{ loggedInUser?.gender || 'Not Provided' }}</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Profession</div>
+                <div class="info-value">{{ loggedInUser?.profession || 'Not Provided' }}</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Job Description</div>
+                <div class="info-value description">{{ loggedInUser?.jobDescription || 'Not Provided' }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Searched User Profile Card -->
+      <div class="col-md-5" *ngIf="searchedUser">
+        <div class="card profile-card searched-card">
+          <div class="card-header bg-success text-white">
+            <div class="header-content">
+              <i class="fas fa-search profile-icon"></i>
+              <h3>Searched User Profile</h3>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="profile-avatar">
+              <div class="avatar-circle success">
+                {{ searchedUser?.fullName?.charAt(0) || '?' }}
+              </div>
+            </div>
+            <div class="profile-info">
+              <div class="info-item">
+                <div class="info-label">Full Name</div>
+                <div class="info-value">{{ searchedUser?.fullName || 'Not Provided' }}</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Email</div>
+                <div class="info-value">{{ searchedUser?.email || 'Not Provided' }}</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Gender</div>
+                <div class="info-value">{{ searchedUser?.gender || 'Not Provided' }}</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Profession</div>
+                <div class="info-value">{{ searchedUser?.profession || 'Not Provided' }}</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Job Description</div>
+                <div class="info-value description">{{ searchedUser?.jobDescription || 'Not Provided' }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-secondary" (click)="searchedUser = null">Clear Search</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Empty State When No User is Searched -->
+      <div class="col-md-5" *ngIf="!searchedUser">
+        <div class="card profile-card empty-card">
+          <div class="card-body empty-state">
+            <div class="empty-icon">
+              <i class="fas fa-user-plus"></i>
+            </div>
+            <h4>No User Selected</h4>
+            <p>Search for a user by email to view their profile details here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+
+ <!-- About and Contact -->
+ <div class="bottom-info">
+  <div>
+    <h4>About Us</h4>
+    <p>TalentContent is a dynamic platform where professionals and students showcase their portfolios to the world.</p>
+  </div>
+  <div>
+    <h4>Contact Us</h4>
+    <p>Email: support&#64;talentcontent.com<br />Phone: +91-9876543210</p>
+  </div>
+</div>
+
+<!-- Footer Outside for Full Width -->
+<div class="footer">
+  &copy; 2025 TalentContent. All rights reserved.
+</div>

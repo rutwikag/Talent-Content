@@ -1,0 +1,270 @@
+<app-navbar></app-navbar> 
+<div class="profile-container">
+    <div class="header-section">
+      <h2>User Profile</h2>
+      <button *ngIf="!isEditing" (click)="toggleEdit()" class="btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+        </svg>
+        Edit Profile
+      </button>
+    </div>
+    
+    <!-- Display Profile when Not Editing -->
+    <div *ngIf="!isEditing">
+      <div class="profile-card">
+        <h3>Basic Information</h3>
+        <div class="field-grid">
+          <div class="field-item">
+            <span class="field-label">Full Name</span>
+            <span class="field-value">{{ userProfile.fullName || 'Not provided' }}</span>
+          </div>
+          <div class="field-item">
+            <span class="field-label">Email</span>
+            <span class="field-value">{{ userProfile.email || 'Not provided' }}</span>
+          </div>
+          <div class="field-item">
+            <span class="field-label">Gender</span>
+            <span class="field-value">{{ userProfile.gender || 'Not provided' }}</span>
+          </div>
+          <div class="field-item">
+            <span class="field-label">Profession</span>
+            <span class="field-value">{{ userProfile.profession || 'Not provided' }}</span>
+          </div>
+          <div class="field-item field-full">
+            <span class="field-label">Job Description</span>
+            <span class="field-value">{{ userProfile.jobDescription || 'Not provided' }}</span>
+          </div>
+        </div>
+      </div>
+  
+      <!-- New Contact Card Container -->
+      <div class="contact-card">
+        <h3>Contact Information</h3>
+        <div class="field-grid">
+          <div class="field-item">
+            <span class="field-label">Phone</span>
+            <span class="field-value">{{ userProfile.contact || 'Not provided' }}</span>
+          </div>
+          <div class="field-item">
+            <span class="field-label">Email</span>
+            <span class="field-value">{{ userProfile.email || 'Not provided' }}</span>
+          </div>
+          <div class="field-item">
+            <span class="field-label">City</span>
+            <span class="field-value">{{ userProfile.city || 'Not provided' }}</span>
+          </div>
+          <div class="field-item">
+            <span class="field-label">Pincode</span>
+            <span class="field-value">{{ userProfile.pincode || 'Not provided' }}</span>
+          </div>
+        </div>
+      </div>
+  
+      <div class="profile-card">
+        <h3>Professional Details</h3>
+        <div class="field-grid">
+          <div class="field-item">
+            <span class="field-label">Qualification</span>
+            <span class="field-value">{{ userProfile.qualification || 'Not provided' }}</span>
+          </div>
+          <div class="field-item">
+            <span class="field-label">Specialization</span>
+            <span class="field-value">{{ userProfile.specialization || 'Not provided' }}</span>
+          </div>
+          <div class="field-item">
+            <span class="field-label">Certification</span>
+            <span class="field-value">{{ userProfile.certification || 'Not provided' }}</span>
+          </div>
+          <div class="field-item field-full">
+            <span class="field-label">Previous Experience</span>
+            <p class="field-value">{{ userProfile.previousExperience || 'Not provided' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Editable Form -->
+    <form *ngIf="isEditing" (ngSubmit)="updateProfile()">
+      <div class="profile-card">
+        <h3>Basic Information</h3>
+        <div class="field-grid">
+          <div class="field-item">
+            <label for="fullName" class="field-label">Full Name</label>
+            <input 
+              type="text" 
+              id="fullName"
+              [(ngModel)]="userProfile.fullName" 
+              name="fullName" 
+              required
+            >
+          </div>
+          <div class="field-item">
+            <label for="email" class="field-label">Email</label>
+            <input 
+              type="email" 
+              id="email"
+              [(ngModel)]="userProfile.email" 
+              name="email" 
+              disabled
+            >
+          </div>
+          <div class="field-item">
+            <label for="gender" class="field-label">Gender</label>
+            <select 
+              id="gender"
+              [(ngModel)]="userProfile.gender" 
+              name="gender"
+            >
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <label for="profession" class="field-label">Profession</label>
+            <select 
+              id="profession"
+              [(ngModel)]="userProfile.profession" 
+              name="profession"
+            >
+              <option value="Student">Student</option>
+              <option value="Job">Job</option>
+            </select>
+          </div>
+          <div class="field-item field-full">
+            <label for="jobDescription" class="field-label">Job Description</label>
+            <input 
+              type="text" 
+              id="jobDescription"
+              [(ngModel)]="userProfile.jobDescription" 
+              name="jobDescription"
+            >
+          </div>
+        </div>
+      </div>
+  
+      <!-- Contact Information Section in Edit Form -->
+      <div class="contact-card">
+        <h3>Contact Information</h3>
+        <div class="field-grid">
+          <div class="field-item">
+            <label for="contact" class="field-label">Phone</label>
+            <input 
+              type="tel" 
+              id="contact"
+              [(ngModel)]="userProfile.contact" 
+              name="contact"
+            >
+          </div>
+          <div class="field-item">
+            <label for="contactEmail" class="field-label">Email</label>
+            <input 
+              type="email" 
+              id="contactEmail"
+              [(ngModel)]="userProfile.email" 
+              name="contactEmail"
+              disabled
+            >
+          </div>
+          <div class="field-item">
+            <label for="city" class="field-label">City</label>
+            <input 
+              type="text" 
+              id="city"
+              [(ngModel)]="userProfile.city" 
+              name="city"
+            >
+          </div>
+          <div class="field-item">
+            <label for="pincode" class="field-label">Pincode</label>
+            <input 
+              type="text" 
+              id="pincode"
+              [(ngModel)]="userProfile.pincode" 
+              name="pincode"
+            >
+          </div>
+        </div>
+      </div>
+  
+      <div class="profile-card">
+        <h3>Professional Details</h3>
+        <div class="field-grid">
+          <div class="field-item">
+            <label for="qualification" class="field-label">Qualification</label>
+            <input 
+              type="text" 
+              id="qualification"
+              [(ngModel)]="userProfile.qualification" 
+              name="qualification"
+            >
+          </div>
+          <div class="field-item">
+            <label for="specialization" class="field-label">Specialization</label>
+            <input 
+              type="text" 
+              id="specialization"
+              [(ngModel)]="userProfile.specialization" 
+              name="specialization"
+            >
+          </div>
+          <div class="field-item">
+            <label for="certification" class="field-label">Certification</label>
+            <input 
+              type="text" 
+              id="certification"
+              [(ngModel)]="userProfile.certification" 
+              name="certification"
+            >
+          </div>
+          <div class="field-item field-full">
+            <label for="previousExperience" class="field-label">Previous Experience</label>
+            <textarea 
+              id="previousExperience"
+              [(ngModel)]="userProfile.previousExperience" 
+              name="previousExperience"
+              rows="4"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+  
+      <div class="actions">
+        <button 
+          type="button" 
+          (click)="toggleEdit()" 
+          class="btn-secondary"
+        >
+          Cancel
+        </button>
+        <button 
+          type="submit" 
+          class="btn-success"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5"></path>
+          </svg>
+          Update Profile
+        </button>
+      </div>
+    </form>
+  </div>
+    <!-- About and Contact -->
+    <div class="bottom-info">
+      <div>
+        <h4>About Us</h4>
+        <p>TalentContent is a dynamic platform where professionals and students showcase their portfolios to the world.</p>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <p>Email: support&#64;talentcontent.com<br />Phone: +91-9876543210</p>
+      </div>
+    </div>
+  
+  
+  <!-- Footer Outside for Full Width -->
+  <div class="footer">
+    &copy; 2025 TalentContent. All rights reserved.
+  </div>
